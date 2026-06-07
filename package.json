@@ -1,0 +1,121 @@
+{
+  "name": "quick-screenshot",
+  "displayName": "Quick Screenshot",
+  "description": "Capture beautiful code screenshots with one click. Perfect for sharing on social media, documentation, or presentations.",
+  "version": "1.0.0",
+  "publisher": "lobster-dev",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "icon": "images/icon.png",
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "screenshot",
+    "code",
+    "share",
+    "export",
+    "image",
+    "beautiful",
+    "carbon",
+    "polacode"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "quickScreenshot.capture",
+        "title": "Quick Screenshot: Capture Selection"
+      },
+      {
+        "command": "quickScreenshot.captureFullFile",
+        "title": "Quick Screenshot: Capture Full File"
+      },
+      {
+        "command": "quickScreenshot.saveToFile",
+        "title": "Quick Screenshot: Save as PNG"
+      },
+      {
+        "command": "quickScreenshot.copyToClipboard",
+        "title": "Quick Screenshot: Copy to Clipboard"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "quickScreenshot.capture",
+        "key": "alt+shift+s",
+        "mac": "alt+cmd+s"
+      }
+    ],
+    "configuration": {
+      "title": "Quick Screenshot",
+      "properties": {
+        "quickScreenshot.theme": {
+          "type": "string",
+          "default": "nord",
+          "enum": [
+            "nord",
+            "dracula",
+            "monokai",
+            "github-light",
+            "one-dark",
+            "solarized-light"
+          ],
+          "description": "Color theme for the screenshot"
+        },
+        "quickScreenshot.background": {
+          "type": "string",
+          "default": "#2e3440",
+          "description": "Background color for the screenshot frame"
+        },
+        "quickScreenshot.showWindowControls": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show macOS-style window controls (traffic lights)"
+        },
+        "quickScreenshot.padding": {
+          "type": "number",
+          "default": 32,
+          "minimum": 8,
+          "maximum": 80,
+          "description": "Padding around the code (px)"
+        },
+        "quickScreenshot.fontSize": {
+          "type": "number",
+          "default": 14,
+          "minimum": 10,
+          "maximum": 24,
+          "description": "Font size for code (px)"
+        },
+        "quickScreenshot.autoCopy": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically copy screenshot to clipboard after capture"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.2",
+    "eslint": "^8.0.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "html2canvas": "^1.4.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lobster-dev/vscode-quick-screenshot"
+  }
+}
